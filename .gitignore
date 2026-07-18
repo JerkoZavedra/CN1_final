@@ -1,0 +1,18 @@
+# Entorno local
+.env
+*.ppk
+
+# Java / Maven
+target/
+*.class
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# IDE / OS
+.DS_Store
+.idea/
+*.iml
+.vscode/

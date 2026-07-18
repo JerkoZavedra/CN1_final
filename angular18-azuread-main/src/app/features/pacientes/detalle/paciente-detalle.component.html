@@ -1,0 +1,76 @@
+<div class="page">
+  <a mat-button routerLink="/app/pacientes"><mat-icon>arrow_back</mat-icon> Volver a pacientes</a>
+
+  @if (cargando) {
+    <div class="centrado"><mat-spinner diameter="36"></mat-spinner></div>
+  }
+
+  @if (error) {
+    <div class="card-surface error">No fue posible cargar el paciente.</div>
+  }
+
+  @if (detalle) {
+    <div class="page-header">
+      <h1>{{ detalle.paciente.nombre }}</h1>
+      <app-severity-badge [nivel]="nivelEstado(detalle.paciente.estado)" [etiqueta]="detalle.paciente.estado"></app-severity-badge>
+    </div>
+
+    <div class="card-surface info-grid">
+      <div><span class="label">RUT</span><span>{{ detalle.paciente.rut }}</span></div>
+      <div><span class="label">Edad</span><span>{{ detalle.paciente.edad }} años</span></div>
+      <div><span class="label">Habitación</span><span>{{ detalle.paciente.habitacion }}</span></div>
+      <div><span class="label">Diagnóstico</span><span>{{ detalle.paciente.diagnostico }}</span></div>
+      <div><span class="label">Ingreso</span><span>{{ detalle.paciente.fechaIngreso | date: 'short' }}</span></div>
+    </div>
+
+    <h2 class="subtitulo">Historial de signos vitales</h2>
+    <div class="card-surface">
+      @if (detalle.historialSignosVitales.length === 0) {
+        <p class="sin-datos">Aún no hay lecturas registradas. Usa la pantalla de Simulación para generar una.</p>
+      } @else {
+        <table mat-table [dataSource]="detalle.historialSignosVitales">
+          <ng-container matColumnDef="timestamp">
+            <th mat-header-cell *matHeaderCellDef>Fecha</th>
+            <td mat-cell *matCellDef="let s">{{ s.timestamp | date: 'short' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="frecuenciaCardiaca">
+            <th mat-header-cell *matHeaderCellDef>FC (lpm)</th>
+            <td mat-cell *matCellDef="let s">{{ s.frecuenciaCardiaca }}</td>
+          </ng-container>
+          <ng-container matColumnDef="saturacionOxigeno">
+            <th mat-header-cell *matHeaderCellDef>SpO2 (%)</th>
+            <td mat-cell *matCellDef="let s">{{ s.saturacionOxigeno }}</td>
+          </ng-container>
+          <ng-container matColumnDef="temperatura">
+            <th mat-header-cell *matHeaderCellDef>Temp (°C)</th>
+            <td mat-cell *matCellDef="let s">{{ s.temperatura }}</td>
+          </ng-container>
+          <ng-container matColumnDef="presion">
+            <th mat-header-cell *matHeaderCellDef>Presión (mmHg)</th>
+            <td mat-cell *matCellDef="let s">{{ s.presionSistolica }}/{{ s.presionDiastolica }}</td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="columnasSignos"></tr>
+          <tr mat-row *matRowDef="let row; columns: columnasSignos;"></tr>
+        </table>
+      }
+    </div>
+
+    <h2 class="subtitulo">Alertas</h2>
+    <div class="card-surface">
+      @if (detalle.alertas.length === 0) {
+        <p class="sin-datos">Sin alertas registradas para este paciente.</p>
+      } @else {
+        <ul class="lista-alertas">
+          @for (alerta of detalle.alertas; track alerta.id) {
+            <li>
+              <app-severity-badge [nivel]="nivelSeveridad(alerta.severidad)" [etiqueta]="alerta.severidad"></app-severity-badge>
+              <span class="tipo">{{ alerta.tipo }}</span>
+              <span class="mensaje">{{ alerta.mensaje }}</span>
+              <span class="fecha">{{ alerta.timestamp | date: 'short' }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</div>

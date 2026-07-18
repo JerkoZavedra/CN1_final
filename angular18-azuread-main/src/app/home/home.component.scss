@@ -1,0 +1,32 @@
+.marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-petrol-dark);
+}
+
+.marca mat-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.subtitulo {
+  color: var(--color-texto-secundario);
+  margin-top: 6px;
+}
+
+.descripcion {
+  color: var(--color-texto-secundario);
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

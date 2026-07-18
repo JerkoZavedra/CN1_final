@@ -1,0 +1,54 @@
+.shell {
+  height: 100vh;
+}
+
+.shell-sidenav {
+  width: 240px;
+  background: var(--color-petrol);
+  color: #fff;
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 18px;
+  font-weight: 700;
+  font-size: 17px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.shell-sidenav ::ng-deep .mat-mdc-list-item {
+  color: rgba(255, 255, 255, .82);
+}
+
+.shell-sidenav ::ng-deep .mat-mdc-list-item .mat-icon {
+  color: rgba(255, 255, 255, .7);
+}
+
+.shell-sidenav ::ng-deep .mat-mdc-list-item.activo {
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+}
+
+.shell-sidenav ::ng-deep .mat-mdc-list-item.activo .mat-icon {
+  color: #fff;
+}
+
+.shell-toolbar {
+  background: #fff;
+  color: var(--color-texto);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.shell-content {
+  min-height: calc(100vh - 64px);
+  background: var(--color-fondo);
+}

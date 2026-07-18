@@ -1,0 +1,3 @@
+app:
+  bff:
+    base-url: http://bff:8085

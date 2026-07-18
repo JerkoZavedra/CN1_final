@@ -1,0 +1,54 @@
+.descripcion {
+  color: var(--color-texto-secundario);
+  margin-top: 0;
+}
+
+.descripcion code {
+  background: var(--color-petrol-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.accesos-rapidos {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 16px;
+}
+
+.formulario mat-form-field {
+  width: 100%;
+}
+
+.acciones {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.resultado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+.resultado.exito {
+  background: var(--color-verde-bg);
+  color: var(--color-verde);
+}
+
+.resultado.fallo {
+  background: var(--color-rojo-bg);
+  color: var(--color-rojo);
+}
+
+.hint-error {
+  color: var(--color-rojo);
+}

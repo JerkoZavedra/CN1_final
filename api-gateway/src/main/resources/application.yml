@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "http://localhost:4200"
+            allowed-methods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+            allowed-headers: "*"
+            allow-credentials: true
+      routes:
+        - id: bff
+          # Unico backend expuesto al frontend. Todo lo que vive bajo /internal/**
+          # en el BFF (y los demas microservicios) queda fuera de este ruteo,
+          # es decir, inalcanzable desde fuera de la red de Docker.
+          uri: ${app.bff.base-url:http://localhost:8085}
+          predicates:
+            - Path=/api/**
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

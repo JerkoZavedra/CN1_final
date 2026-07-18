@@ -1,0 +1,25 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+  </div>
+
+  @if (cargando) {
+    <div class="centrado"><mat-spinner diameter="36"></mat-spinner></div>
+  }
+
+  @if (error) {
+    <div class="card-surface error">No fue posible cargar el dashboard. Verifica que el BFF y el API Gateway estén activos.</div>
+  }
+
+  @if (datos) {
+    <div class="grid">
+      <app-stat-card titulo="Pacientes monitoreados" [valor]="datos.pacientesMonitoreados" icono="groups" variante="neutral"></app-stat-card>
+      <app-stat-card titulo="Pacientes críticos" [valor]="datos.pacientesCriticos" icono="emergency" variante="rojo"></app-stat-card>
+      <app-stat-card titulo="Alertas activas" [valor]="datos.alertasActivas" icono="notification_important" variante="amarillo"></app-stat-card>
+      <app-stat-card titulo="Alertas resueltas" [valor]="datos.alertasResueltas" icono="task_alt" variante="verde"></app-stat-card>
+      <app-stat-card titulo="Estado Kafka" [valor]="datos.estadoKafka" icono="stream" variante="neutral"></app-stat-card>
+      <app-stat-card titulo="Estado RabbitMQ" [valor]="datos.estadoRabbitMQ" icono="forward_to_inbox" variante="neutral"></app-stat-card>
+      <app-stat-card titulo="Eventos recibidos" [valor]="datos.eventosRecibidos" icono="bolt" variante="neutral"></app-stat-card>
+    </div>
+  }
+</div>

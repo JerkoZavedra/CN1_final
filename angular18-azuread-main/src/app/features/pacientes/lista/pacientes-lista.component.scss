@@ -1,0 +1,19 @@
+.buscador {
+  width: 320px;
+}
+
+table {
+  width: 100%;
+}
+
+.centrado {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.sin-datos {
+  text-align: center;
+  color: var(--color-texto-secundario);
+  padding: 24px 0 8px;
+}

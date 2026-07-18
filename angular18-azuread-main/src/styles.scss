@@ -1,0 +1,104 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// Paleta "azul petroleo" para un sistema hospitalario: primario oscuro y sobrio,
+// acento ambar y advertencia roja reservados para los estados clinicos.
+// Angular Material 18 expone la API M2 (legacy, basada en paletas) bajo el prefijo m2-.
+$app-primary: mat.m2-define-palette(mat.$m2-blue-grey-palette, 800, 600, 900);
+$app-accent: mat.m2-define-palette(mat.$m2-teal-palette, 600);
+$app-warn: mat.m2-define-palette(mat.$m2-red-palette, 700);
+
+$app-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $app-primary,
+    accent: $app-accent,
+    warn: $app-warn,
+  ),
+  typography: mat.m2-define-typography-config(),
+  density: 0,
+));
+
+@include mat.all-component-themes($app-theme);
+
+:root {
+  --color-petrol: #0b3d42;
+  --color-petrol-dark: #082b2f;
+  --color-petrol-bg: #e3edee;
+  --color-fondo: #f4f6f7;
+  --color-superficie: #ffffff;
+  --color-texto: #1c2b2c;
+  --color-texto-secundario: #5b6b6c;
+  --color-borde: #e0e6e6;
+
+  --color-verde: #1e7d34;
+  --color-verde-bg: #e5f4e8;
+  --color-amarillo: #a06a00;
+  --color-amarillo-dark: #8a5a00;
+  --color-amarillo-bg: #fff3d6;
+  --color-rojo: #b3261e;
+  --color-rojo-bg: #fbe4e2;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-petrol-dark);
+}
+
+.card-surface {
+  background: var(--color-superficie);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  padding: 20px;
+}
+
+.mat-mdc-row:hover {
+  background: var(--color-petrol-bg);
+}
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--color-petrol) 0%, var(--color-petrol-dark) 100%);
+  padding: 24px;
+}
+
+.login-card {
+  background: var(--color-superficie);
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+  text-align: center;
+}

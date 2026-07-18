@@ -1,0 +1,31 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Configuración</h1>
+  </div>
+
+  <div class="card-surface seccion">
+    <h2>Perfil</h2>
+    @if (cuenta) {
+      <div class="info-grid">
+        <div><span class="label">Nombre</span><span>{{ cuenta.name }}</span></div>
+        <div><span class="label">Correo</span><span>{{ cuenta.username }}</span></div>
+        <div><span class="label">Tenant</span><span>{{ cuenta.tenantId }}</span></div>
+      </div>
+      <button mat-stroked-button color="warn" (click)="cerrarSesion()">
+        <mat-icon>logout</mat-icon>
+        Cerrar sesión
+      </button>
+    } @else {
+      <p>No hay una sesión activa.</p>
+    }
+  </div>
+
+  <div class="card-surface seccion">
+    <h2>Conexión al sistema</h2>
+    <div class="info-grid">
+      <div><span class="label">API Manager</span><span>{{ apiBaseUrl }}</span></div>
+      <div><span class="label">Entorno</span><span>{{ entorno }}</span></div>
+      <div><span class="label">Autenticación</span><span>Azure AD (MSAL)</span></div>
+    </div>
+  </div>
+</div>
